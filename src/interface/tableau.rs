@@ -335,7 +335,7 @@ fn carte_unite(p: &mut ChildSpawnerCommands, style: &Style, convoi: &Convoi, e: 
 }
 
 fn carte_wagon(p: &mut ChildSpawnerCommands, style: &Style, w: &InfoWagon, a_bord: usize, affuts: [Option<Affut>; 2]) {
-    let n = Node { width: px(82), padding: UiRect::axes(px(7), px(4)), ..colonne(2.0) };
+    let n = Node { width: px(98), padding: UiRect::axes(px(7), px(4)), ..colonne(2.0) };
     let encre = if w.epave { ROUILLE } else { CLAIR };
     let detail = if w.epave { "Hors service : à réparer." } else { w.genre.role() };
     p.spawn((
@@ -344,11 +344,11 @@ fn carte_wagon(p: &mut ChildSpawnerCommands, style: &Style, w: &InfoWagon, a_bor
         Infobulle(w.genre.nom().into(), format!("{detail} Clic droit : y envoyer la sélection.")),
     ))
     .with_children(|p| {
-        p.spawn(ligne(5.0)).with_children(|p| {
-            p.spawn(style.icone(w.genre.into(), 23.0, encre));
+        p.spawn(ligne(3.0)).with_children(|p| {
+            p.spawn(style.icone(w.genre.into(), 22.0, encre));
             p.spawn(style.texte(format!("{a_bord}/{}", w.genre.places().nombre()), 15.0, ETEINT));
             for t in affuts.into_iter().flatten() {
-                p.spawn(style.icone(t.into(), 13.0, SABLE));
+                p.spawn(style.icone(t.into(), 12.0, SABLE));
             }
         });
         p.spawn((style.texte(w.genre.nom(), 13.0, encre), TextLayout::no_wrap()));
