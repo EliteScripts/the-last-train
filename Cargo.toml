@@ -1,0 +1,19 @@
+[package]
+name = "the-last-train"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = { version = "=0.20.1", default-features = false, features = ["3d", "ui", "audio", "wav"] }
+
+[profile.dev]
+debug = "line-tables-only"
+opt-level = 2
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 3
+
+[features]
+# Pilote automatique et captures, pour vérifier le jeu sans joueur.
+demo = []
