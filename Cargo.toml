@@ -2,6 +2,7 @@
 name = "the-last-train"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 
 [dependencies]
 bevy = { version = "=0.20.1", default-features = false, features = ["3d", "ui", "audio", "wav"] }
@@ -13,6 +14,11 @@ opt-level = 2
 [profile.dev.package."*"]
 debug = false
 opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
 
 [features]
 # Pilote automatique et captures, pour vérifier le jeu sans joueur.

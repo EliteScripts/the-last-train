@@ -122,7 +122,7 @@ fn piloter(
             }
             if e.pauses == 2 && e.depuis > 3.0 {
                 e.pauses = 3;
-                sel.wagon = convoi.wagons.get(3).map(|w| w.entite);
+                sel.wagon = convoi.wagons.get(1).map(|w| w.entite);
                 commands.trigger(Demande(Action::Poser(Affut::Mitrailleuse)));
             }
             // S'arrête dans chaque ville, envoie l'équipage fouiller, rappelle, repart.

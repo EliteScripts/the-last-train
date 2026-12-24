@@ -128,7 +128,7 @@ impl Genre {
     }
     fn stockage(self) -> f32 {
         match self {
-            Self::Loco => 200.0,
+            Self::Loco => 300.0,
             Self::Stockage => 300.0,
             _ => 0.0,
         }

@@ -180,7 +180,7 @@ fn preparer_partie(
         s.restaurer(&mut commands, &mats, &modeles);
         return;
     }
-    let genres = [Loco, Combat, Dortoir, Stockage, Atelier, Infirmerie, Tourelle];
+    let genres = [Loco, Combat];
     for (rang, genre) in genres.into_iter().enumerate() {
         train::atteler(&mut commands, &mats, &modeles, genre, rang);
     }
@@ -206,7 +206,7 @@ fn embarquer_equipage(world: &mut World) {
     // (classe, wagon, places à prendre) : le mécano en cabine tient aussi la chaudière.
     let plan = [
         (Classe::Mecano, Genre::Loco, vec![0]),
-        (Classe::Medecin, Genre::Infirmerie, vec![4]),
+        (Classe::Medecin, Genre::Combat, vec![0]),
         (Classe::Fusilier, Genre::Combat, vec![1, 2]),
         (Classe::Mitrailleur, Genre::Combat, vec![4]),
         (Classe::Sniper, Genre::Combat, vec![6]),

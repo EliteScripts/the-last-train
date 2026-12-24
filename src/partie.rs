@@ -52,8 +52,8 @@ pub struct Partie {
 impl Default for Partie {
     fn default() -> Self {
         Self {
-            stock: [90.0, 60.0, 130.0, 80.0, 90.0],
-            capacite: 500.0,
+            stock: [45.0, 35.0, 60.0, 40.0, 90.0],
+            capacite: 300.0,
             elimines: 0,
             heure: 8.0,
             secousse: 0.0,

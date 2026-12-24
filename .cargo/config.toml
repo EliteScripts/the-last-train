@@ -1,4 +1,0 @@
-[build]
-rustc-wrapper = "sccache"
-# Compilation en mémoire (environ 3 Go) : le disque est presque plein. Vidée au redémarrage.
-target-dir = "/dev/shm/the-last-train"
